@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLearn India - Your Virtual Earth Journey</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link href="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="min-h-screen bg-gradient-eco">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <div class="earth-spinner">🌍</div>
+                <h2>Loading Your Virtual Earth...</h2>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Authentication Screen -->
+        <div id="auth-screen" class="auth-screen hidden">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="logo">
+                        <span class="earth-icon">🌍</span>
+                        <h1>EcoLearn India</h1>
+                    </div>
+                    <p class="auth-subtitle">Transform your world, one eco-action at a time</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+
+                <form id="auth-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userType">I am a...</label>
+                        <select id="userType" name="userType" required>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="parent">Parent</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">Start Your Journey</span>
+                        <span class="btn-icon">🌱</span>
+                    </button>
+                </form>
+                
+                <div class="auth-features">
+                    <div class="feature">
+                        <span class="feature-icon">🌿</span>
+                        <span>Heal Your Virtual Earth</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🏆</span>
+                        <span>Compete & Learn</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">👥</span>
+                        <span>Join Eco Communities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Application -->
+        <div id="main-app" class="main-app hidden">
+            <!-- Navigation -->
+            <nav id="navigation" class="navigation">
+                <div class="nav-container">
+                    <div class="nav-brand">
+                        <span class="nav-logo">🌍</span>
+                        <span class="nav-title">EcoLearn</span>
+                    </div>
+                    
+                    <div class="nav-menu">
+                        <button class="nav-item active" data-view="dashboard">
+                            <span class="nav-icon">🏠</span>
+                            <span class="nav-label">Dashboard</span>
+                        </button>
+                        <button class="nav-item" data-view="learn">
+                            <span class="nav-icon">📚</span>
+                            <span class="nav-label">Learn</span>
+                        </button>
+                        <button class="nav-item" data-view="competitions">
+                            <span class="nav-icon">🏆</span>
+                            <span class="nav-label">Compete</span>
+                        </button>
+                        <button class="nav-item" data-view="communities">
+                            <span class="nav-icon">👥</span>
+                            <span class="nav-label">Community</span>
+                        </button>
+                    </div>
+                    
+                    <div class="nav-user">
+                        <div class="user-info">
+                            <div class="user-avatar">👤</div>
+                            <div class="user-details">
+                                <span class="user-name" id="user-name">Arjun Sharma</span>
+                                <span class="user-coins" id="user-coins">850 Coins</span>
+                            </div>
+                        </div>
+                        <button class="btn-logout" id="logout-btn">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Content Area -->
+            <main id="content" class="content">
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="view-container active">
+                    <div class="dashboard-grid">
+                        <!-- Virtual Earth Card -->
+                        <div class="card virtual-earth-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <div class="earth-icon rotating">🌍</div>
+                                    <div class="title-content">
+                                        <h2>Your Virtual Earth</h2>
+                                        <p class="earth-message" id="earth-message">🌿 Excellent Progress! Your Earth is flourishing beautifully!</p>
+                                    </div>
+                                </div>
+                                <div class="health-badge" id="health-badge">
+                                    <span class="health-score">75/100</span>
+                                    <span class="health-label">Health</span>
+                                    <div class="sparkle">✨</div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-content">
+                                <div class="virtual-earth" id="virtual-earth">
+                                    <!-- Dynamic Background -->
+                                    <div class="earth-background">
+                                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=800&fit=crop&crop=center" 
+                                             alt="Earth landscape" class="earth-image">
+                                    </div>
+                                    
+                                    <!-- Sky Gradient -->
+                                    <div class="sky-gradient day"></div>
+                                    
+                                    <!-- Ground Gradient -->
+                                    <div class="ground-gradient"></div>
+                                    
+                                    <!-- Atmospheric Overlay -->
+                                    <div class="atmosphere-overlay"></div>
+                                    
+                                    <!-- Sun -->
+                                    <div class="sun rotating">☀️</div>
+                                    
+                                    <!-- Rainbow for thriving environments -->
+                                    <div class="rainbow">🌈</div>
+                                    
+                                    <!-- Trees -->
+                                    <div class="tree tree-1 swaying">🌳</div>
+                                    <div class="tree tree-2 swaying">🌲</div>
+                                    <div class="tree tree-3 swaying">🌳</div>
+                                    <div class="tree tree-4 swaying">🌲</div>
+                                    <div class="tree tree-5 swaying">🌳</div>
+                                    <div class="tree tree-6 swaying">🌲</div>
+                                    <div class="tree tree-7 swaying">🌳</div>
+                                    <div class="tree tree-8 swaying">🌲</div>
+                                    
+                                    <!-- Flowers -->
+                                    <div class="flower flower-1 swaying">🌸</div>
+                                    <div class="flower flower-2 swaying">🌺</div>
+                                    <div class="flower flower-3 swaying">🌼</div>
+                                    <div class="flower flower-4 swaying">🌻</div>
+                                    <div class="flower flower-5 swaying">🌷</div>
+                                    <div class="flower flower-6 swaying">🌹</div>
+                                    
+                                    <!-- Animals -->
+                                    <div class="animal bird-1 floating">🐦</div>
+                                    <div class="animal bird-2 floating">🕊️</div>
+                                    <div class="animal bird-3 floating">🦅</div>
+                                    
+                                    <!-- Butterflies -->
+                                    <div class="butterfly butterfly-1 floating">🦋</div>
+                                    <div class="butterfly butterfly-2 floating">🦋</div>
+                                    <div class="butterfly butterfly-3 floating">💜</div>
+                                    
+                                    <!-- Water Life -->
+                                    <div class="water-life fish-1 drifting">🐟</div>
+                                    <div class="water-life fish-2 drifting">🐠</div>
+                                    
+                                    <!-- Clouds -->
+                                    <div class="cloud cloud-1 drifting">☁️</div>
+                                    <div class="cloud cloud-2 drifting">☁️</div>
+                                    <div class="cloud cloud-3 drifting">☁️</div>
+                                    
+                                    <!-- Mountains -->
+                                    <div class="mountain mountain-1">⛰️</div>
+                                    <div class="mountain mountain-2">🏔️</div>
+                                    <div class="mountain mountain-3">⛰️</div>
+                                    
+                                    <!-- Water Waves -->
+                                    <div class="water-waves drifting">🌊</div>
+                                    
+                                    <!-- Floating Particles -->
+                                    <div class="particles">
+                                        <div class="particle sparkle-1 floating">✨</div>
+                                        <div class="particle sparkle-2 floating">✨</div>
+                                        <div class="particle sparkle-3 floating">✨</div>
+                                        <div class="particle leaf-1 floating">🍃</div>
+                                        <div class="particle leaf-2 floating">🍃</div>
+                                    </div>
+                                    
+                                    <!-- Success Animation -->
+                                    <div class="success-animation hidden" id="success-animation">
+                                        <div class="success-message">
+                                            <span class="success-icon">✨</span>
+                                            <span class="success-text">Earth Healing! +15 Health</span>
+                                            <span class="success-icon">✨</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Progress Indicator -->
+                                    <div class="progress-indicator">
+                                        <div class="progress-content">
+                                            <div class="progress-header">
+                                                <span class="progress-title">Earth Recovery Progress</span>
+                                                <span class="progress-percentage">75%</span>
+                                            </div>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 75%"></div>
+                                                <div class="progress-shimmer"></div>
+                                            </div>
+                                            <div class="progress-footer">
+                                                <span class="progress-status">Status: <strong>Thriving 🌿</strong></span>
+                                                <span class="progress-next">Next: 90% Paradise</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="card quick-actions-card">
+                            <div class="card-header">
+                                <h3>Quick Eco Actions</h3>
+                                <p>Upload proof of your eco-friendly actions</p>
+                            </div>
+                            <div class="card-content">
+                                <div class="actions-grid">
+                                    <button class="action-btn" data-action="tree">
+                                        <span class="action-icon">🌳</span>
+                                        <span class="action-label">Plant a Tree</span>
+                                        <span class="action-reward">+10 Coins</span>
+                                    </button>
+                                    <button class="action-btn" data-action="cleanup">
+                                        <span class="action-icon">🗑️</span>
+                                        <span class="action-label">Clean Up Waste</span>
+                                        <span class="action-reward">+8 Coins</span>
+                                    </button>
+                                    <button class="action-btn" data-action="water">
+                                        <span class="action-icon">💧</span>
+                                        <span class="action-label">Save Water</span>
+                                        <span class="action-reward">+6 Coins</span>
+                                    </button>
+                                    <button class="action-btn" data-action="recycle">
+                                        <span class="action-icon">♻️</span>
+                                        <span class="action-label">Recycle Items</span>
+                                        <span class="action-reward">+7 Coins</span>
+                                    </button>
+                                </div>
+                                
+                                <div class="upload-section hidden" id="upload-section">
+                                    <h4>Upload Photo Proof</h4>
+                                    <div class="file-upload">
+                                        <input type="file" id="photo-upload" accept="image/*">
+                                        <label for="photo-upload" class="upload-label">
+                                            <span class="upload-icon">📷</span>
+                                            <span>Choose Photo</span>
+                                        </label>
+                                    </div>
+                                    <div class="upload-actions">
+                                        <button class="btn-secondary" id="cancel-upload">Cancel</button>
+                                        <button class="btn-primary" id="submit-upload">Submit Action</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Earth Health Meter -->
+                        <div class="card health-meter-card">
+                            <div class="card-header">
+                                <h3>Earth Health Meter</h3>
+                                <div class="health-status thriving">Thriving Ecosystem</div>
+                            </div>
+                            <div class="card-content">
+                                <div class="health-metrics">
+                                    <div class="metric">
+                                        <div class="metric-icon">🌱</div>
+                                        <div class="metric-info">
+                                            <span class="metric-label">Biodiversity</span>
+                                            <div class="metric-bar">
+                                                <div class="metric-fill" style="width: 78%"></div>
+                                            </div>
+                                            <span class="metric-value">78%</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric">
+                                        <div class="metric-icon">💨</div>
+                                        <div class="metric-info">
+                                            <span class="metric-label">Air Quality</span>
+                                            <div class="metric-bar">
+                                                <div class="metric-fill" style="width: 72%"></div>
+                                            </div>
+                                            <span class="metric-value">72%</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric">
+                                        <div class="metric-icon">💧</div>
+                                        <div class="metric-info">
+                                            <span class="metric-label">Water Purity</span>
+                                            <div class="metric-bar">
+                                                <div class="metric-fill" style="width: 75%"></div>
+                                            </div>
+                                            <span class="metric-value">75%</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric">
+                                        <div class="metric-icon">🌍</div>
+                                        <div class="metric-info">
+                                            <span class="metric-label">Soil Health</span>
+                                            <div class="metric-bar">
+                                                <div class="metric-fill" style="width: 74%"></div>
+                                            </div>
+                                            <span class="metric-value">74%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="card activity-card">
+                            <div class="card-header">
+                                <h3>Recent Activities</h3>
+                                <span class="activity-count">6 actions completed</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon">🌳</div>
+                                        <div class="activity-info">
+                                            <span class="activity-title">Planted a tree in school garden</span>
+                                            <span class="activity-time">2 hours ago</span>
+                                        </div>
+                                        <div class="activity-reward">+10 coins</div>
+                                    </div>
+                                    
+                                    <div class="activity-item">
+                                        <div class="activity-icon">♻️</div>
+                                        <div class="activity-info">
+                                            <span class="activity-title">Recycled plastic bottles</span>
+                                            <span class="activity-time">1 day ago</span>
+                                        </div>
+                                        <div class="activity-reward">+7 coins</div>
+                                    </div>
+                                    
+                                    <div class="activity-item">
+                                        <div class="activity-icon">💧</div>
+                                        <div class="activity-info">
+                                            <span class="activity-title">Saved water during shower</span>
+                                            <span class="activity-time">2 days ago</span>
+                                        </div>
+                                        <div class="activity-reward">+6 coins</div>
+                                    </div>
+                                    
+                                    <div class="activity-item">
+                                        <div class="activity-icon">🗑️</div>
+                                        <div class="activity-info">
+                                            <span class="activity-title">Organized neighborhood cleanup</span>
+                                            <span class="activity-time">3 days ago</span>
+                                        </div>
+                                        <div class="activity-reward">+15 coins</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning View -->
+                <div id="learn-view" class="view-container">
+                    <div class="learning-container">
+                        <div class="learning-header">
+                            <h1>Enhanced Learning Hub</h1>
+                            <p>Discover sustainability through interactive stories and quizzes</p>
+                        </div>
+                        
+                        <div class="learning-tabs">
+                            <button class="learning-tab active" data-tab="stories">Story Modules</button>
+                            <button class="learning-tab" data-tab="quizzes">Interactive Quizzes</button>
+                            <button class="learning-tab" data-tab="progress">My Progress</button>
+                        </div>
+                        
+                        <div class="learning-content">
+                            <!-- Story Modules -->
+                            <div id="stories-tab" class="tab-content active">
+                                <div class="stories-grid">
+                                    <div class="story-card">
+                                        <div class="story-image">
+                                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=250&fit=crop" alt="Sundarbans">
+                                        </div>
+                                        <div class="story-content">
+                                            <h3>The Sundarbans Mystery</h3>
+                                            <p>Join Maya as she discovers the secrets of mangrove forests and their role in protecting coastal communities.</p>
+                                            <div class="story-meta">
+                                                <span class="story-level">Level: Beginner</span>
+                                                <span class="story-duration">15 min</span>
+                                            </div>
+                                            <button class="btn-primary">Start Adventure</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="story-card">
+                                        <div class="story-image">
+                                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=250&fit=crop" alt="Himalayas">
+                                        </div>
+                                        <div class="story-content">
+                                            <h3>Himalayan Heroes</h3>
+                                            <p>Follow Arjun's journey to save glacial water and learn about climate change impacts on mountain ecosystems.</p>
+                                            <div class="story-meta">
+                                                <span class="story-level">Level: Intermediate</span>
+                                                <span class="story-duration">20 min</span>
+                                            </div>
+                                            <button class="btn-primary">Continue Journey</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Interactive Quizzes -->
+                            <div id="quizzes-tab" class="tab-content">
+                                <div class="quiz-container">
+                                    <div class="quiz-card active-quiz">
+                                        <div class="quiz-header">
+                                            <h3>Biodiversity Champions Quiz</h3>
+                                            <div class="quiz-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 60%"></div>
+                                                </div>
+                                                <span class="progress-text">Question 3 of 5</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="quiz-question">
+                                            <h4>Which tree species is known as the "Queen of Flowers" in India?</h4>
+                                            <div class="quiz-options">
+                                                <button class="quiz-option">🌺 Gulmohar</button>
+                                                <button class="quiz-option">🌸 Cherry Blossom</button>
+                                                <button class="quiz-option">🌼 Marigold</button>
+                                                <button class="quiz-option">🌹 Rose</button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="quiz-actions">
+                                            <button class="btn-secondary">Skip Question</button>
+                                            <button class="btn-primary">Submit Answer</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Progress Tab -->
+                            <div id="progress-tab" class="tab-content">
+                                <div class="progress-overview">
+                                    <div class="progress-stats">
+                                        <div class="stat-card">
+                                            <div class="stat-icon">📚</div>
+                                            <div class="stat-info">
+                                                <span class="stat-number">8</span>
+                                                <span class="stat-label">Stories Completed</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="stat-card">
+                                            <div class="stat-icon">🎯</div>
+                                            <div class="stat-info">
+                                                <span class="stat-number">15</span>
+                                                <span class="stat-label">Quizzes Passed</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="stat-card">
+                                            <div class="stat-icon">🏆</div>
+                                            <div class="stat-info">
+                                                <span class="stat-number">89%</span>
+                                                <span class="stat-label">Average Score</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competitions View -->
+                <div id="competitions-view" class="view-container">
+                    <div class="competitions-container">
+                        <div class="competitions-header">
+                            <h1>Competition Hub</h1>
+                            <p>Challenge yourself and compete with others to save the planet!</p>
+                        </div>
+                        
+                        <div class="competitions-grid">
+                            <div class="competition-card personal">
+                                <div class="competition-header">
+                                    <div class="competition-icon">🎯</div>
+                                    <div class="competition-title">
+                                        <h3>Personal Challenges</h3>
+                                        <p>Beat your own records</p>
+                                    </div>
+                                </div>
+                                <div class="competition-stats">
+                                    <div class="stat">
+                                        <span class="stat-value">28</span>
+                                        <span class="stat-label">Day Streak</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value">156</span>
+                                        <span class="stat-label">Actions</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary">View Challenges</button>
+                            </div>
+                            
+                            <div class="competition-card school">
+                                <div class="competition-header">
+                                    <div class="competition-icon">🏫</div>
+                                    <div class="competition-title">
+                                        <h3>School Leaderboard</h3>
+                                        <p>Delhi Public School ranking</p>
+                                    </div>
+                                </div>
+                                <div class="leaderboard-preview">
+                                    <div class="rank-item you">
+                                        <span class="rank">#2</span>
+                                        <span class="name">You</span>
+                                        <span class="score">850 pts</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary">View Full Leaderboard</button>
+                            </div>
+                            
+                            <div class="competition-card inter-school">
+                                <div class="competition-header">
+                                    <div class="competition-icon">🌟</div>
+                                    <div class="competition-title">
+                                        <h3>Inter-School Championship</h3>
+                                        <p>Compete across India</p>
+                                    </div>
+                                </div>
+                                <div class="championship-info">
+                                    <div class="championship-stat">
+                                        <span class="label">Team Rank:</span>
+                                        <span class="value">#15 of 200</span>
+                                    </div>
+                                    <div class="championship-stat">
+                                        <span class="label">Next Event:</span>
+                                        <span class="value">Water Conservation</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary">Join Championship</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Communities View -->
+                <div id="communities-view" class="view-container">
+                    <div class="communities-container">
+                        <div class="communities-header">
+                            <h1>Eco Communities</h1>
+                            <p>Connect with like-minded environmental champions</p>
+                        </div>
+                        
+                        <div class="communities-grid">
+                            <div class="community-card">
+                                <div class="community-header">
+                                    <div class="community-avatar">🌳</div>
+                                    <div class="community-info">
+                                        <h3>Tree Planters United</h3>
+                                        <p>1,234 members • Very Active</p>
+                                    </div>
+                                    <button class="btn-primary">Join</button>
+                                </div>
+                                <div class="community-stats">
+                                    <div class="stat">
+                                        <span class="stat-value">5,678</span>
+                                        <span class="stat-label">Trees Planted</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value">234</span>
+                                        <span class="stat-label">This Week</span>
+                                    </div>
+                                </div>
+                                <div class="community-recent">
+                                    <p><strong>Priya S.</strong> planted 3 trees in Mumbai</p>
+                                    <p><strong>Rahul K.</strong> organized a planting drive</p>
+                                </div>
+                            </div>
+                            
+                            <div class="community-card">
+                                <div class="community-header">
+                                    <div class="community-avatar">♻️</div>
+                                    <div class="community-info">
+                                        <h3>Waste Warriors</h3>
+                                        <p>892 members • Active</p>
+                                    </div>
+                                    <button class="btn-secondary">Joined</button>
+                                </div>
+                                <div class="community-stats">
+                                    <div class="stat">
+                                        <span class="stat-value">2.5</span>
+                                        <span class="stat-label">Tons Recycled</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value">89</span>
+                                        <span class="stat-label">Cleanups</span>
+                                    </div>
+                                </div>
+                                <div class="community-recent">
+                                    <p><strong>You</strong> shared cleanup photos</p>
+                                    <p><strong>Maya J.</strong> started a recycling challenge</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- EcoBot -->
+        <div class="ecobot" id="ecobot">
+            <div class="ecobot-toggle" id="ecobot-toggle">
+                <div class="bot-icon">🤖</div>
+                <div class="bot-pulse"></div>
+            </div>
+            
+            <div class="ecobot-chat hidden" id="ecobot-chat">
+                <div class="chat-header">
+                    <div class="bot-avatar">🤖</div>
+                    <div class="bot-info">
+                        <h4>EcoBot</h4>
+                        <p>Your AI Sustainability Guide</p>
+                    </div>
+                    <button class="chat-close" id="chat-close">×</button>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hello Arjun! 🌟 I see your Virtual Earth is thriving at 75% health - that's amazing progress! What eco-action would you like to learn about today?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-suggestions">
+                    <button class="suggestion-btn">🌳 Tree planting tips</button>
+                    <button class="suggestion-btn">♻️ Recycling guide</button>
+                    <button class="suggestion-btn">💧 Water conservation</button>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" placeholder="Ask me anything about sustainability..." id="chat-input">
+                    <button class="send-btn" id="send-btn">
+                        <span>📤</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/virtualEarth.js"></script>
+    <script src="js/ecobot.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
